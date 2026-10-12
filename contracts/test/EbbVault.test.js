@@ -112,7 +112,7 @@ describe("EbbVault (Monad mainnet fork)", function () {
     await expect(vault.connect(keeper).executeSlice(id)).to.be.revertedWithCustomError(vault, "OrderNotActive");
   });
 
-  it("skips slices when the book is below the floor and keeps MON in the order", async () => {
+  it("skips slices when the book is below the limit and keeps MON in the order", async () => {
     const ctx = await loadFixture(setup);
     const { vault, bid, keeper } = ctx;
     const total = MON(1000);
