@@ -1,0 +1,16 @@
+{
+  "name": "ebb-keeper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Keeper for Ebb: executes due EbbVault slices",
+  "scripts": {
+    "start": "node keeper.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "viem": "^2.57.4"
+  }
+}

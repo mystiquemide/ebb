@@ -4,3 +4,5 @@ artifacts/
 typechain-types/
 coverage/
 coverage.json
+deployments/hardhat-fork.json
+deployments/localfork.json

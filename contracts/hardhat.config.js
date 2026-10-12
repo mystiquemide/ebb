@@ -15,6 +15,10 @@ module.exports = {
       forking: { url: process.env.FORK_RPC_URL || MONAD_RPC },
       chains: { 143: { hardforkHistory: { cancun: 0 } } },
     },
+    localfork: {
+      url: process.env.LOCALFORK_RPC_URL || "http://127.0.0.1:8555",
+      chainId: 143,
+    },
     monad: {
       url: MONAD_RPC,
       chainId: 143,
