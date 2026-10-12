@@ -2,7 +2,8 @@ import { createPublicClient, defineChain, http } from "viem";
 
 /** Single source for network and contract configuration. */
 export const EXPLORER_BASE = "https://monadvision.com";
-export const RPC_URL = "https://rpc.monad.xyz";
+/** Build-time override for testing against a local fork. Production builds use the default. */
+export const RPC_URL: string = import.meta.env.VITE_RPC_URL || "https://rpc.monad.xyz";
 export const CHAIN_ID = 143;
 export const VAULT_ADDRESS = "0xBa6A4b8dc5e1Fd9051B18651291fC9D91bE4a0ba" as const;
 export const VAULT_DEPLOY_BLOCK = 112698949n;
@@ -22,7 +23,11 @@ export const RESERVE_WEI = 10n * 10n ** 18n;
 export const EXECUTE_GAS = 1_300_000n;
 /** Blocks per getLogs request. */
 export const LOG_CHUNK_BLOCKS = 10_000n;
-export const LOG_MIN_CHUNK_BLOCKS = 250n;
+/**
+ * Smallest range to retry before giving up. Monad's RPC caps eth_getLogs at 100 blocks, so this
+ * must sit below that cap or a retry loop can stop above a range the RPC would accept.
+ */
+export const LOG_MIN_CHUNK_BLOCKS = 50n;
 export const POLL_MS = 3_000;
 
 export const monad = defineChain({
