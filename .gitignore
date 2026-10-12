@@ -1,0 +1,7 @@
+memory.md
+node_modules/
+.env
+.env.local
+out/
+cache/
+broadcast/
