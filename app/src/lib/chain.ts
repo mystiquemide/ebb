@@ -10,6 +10,15 @@ export const VAULT_DEPLOY_BLOCK = 112698949n;
 export const KURU_BOOK = "0x065C9d28E428A0db40191a54d33d5b7c71a9C394" as const;
 export const USDC_ADDRESS = "0x754704Bc059F8C67012fEd69BC8A327a5aafb603" as const;
 
+/** External references shown in the footer and on How it works. */
+export const GITHUB_URL = "https://github.com/mystiquemide/monad-hack";
+export const TOKENOMICS_URL = "https://www.monad.xyz/announcements/mon-tokenomics-overview";
+export const METAMASK_URL = "https://metamask.io/download/";
+export const RABBY_URL = "https://rabby.io/";
+export const MONAD_SITE_URL = "https://www.monad.xyz";
+export const KURU_SITE_URL = "https://kuru.io";
+export const USDC_INFO_URL = "https://www.circle.com/usdc";
+
 /** Kuru minimum order size and the vault's size precision. Values match EbbVault. */
 export const MIN_SLICE_WEI = 200n * 10n ** 18n;
 export const SIZE_UNIT_WEI = 10n ** 8n;

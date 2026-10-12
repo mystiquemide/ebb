@@ -5,16 +5,25 @@ export type Route =
   | { name: "landing" }
   | { name: "new" }
   | { name: "order"; id: string }
-  | { name: "orders" };
+  | { name: "orders" }
+  | { name: "how" }
+  | { name: "notfound" };
 
 export function parseRoute(hash: string): Route {
   const path = hash.replace(/^#/, "").replace(/^\//, "");
-  if (path === "" ) return { name: "landing" };
+  if (path === "") return { name: "landing" };
   if (path === "new") return { name: "new" };
   if (path === "orders") return { name: "orders" };
+  if (path === "how-it-works") return { name: "how" };
   const m = /^order\/([^/]+)$/.exec(path);
-  if (m) return { name: "order", id: decodeURIComponent(m[1]) };
-  return { name: "landing" };
+  if (m) {
+    try {
+      return { name: "order", id: decodeURIComponent(m[1]) };
+    } catch {
+      return { name: "notfound" };
+    }
+  }
+  return { name: "notfound" };
 }
 
 export function useRoute(): Route {
@@ -25,6 +34,13 @@ export function useRoute(): Route {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
   return route;
+}
+
+/** Sets the browser tab title for the current page. */
+export function useDocumentTitle(title: string): void {
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
 }
 
 export interface Loaded<T> {

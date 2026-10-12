@@ -41,7 +41,7 @@ function findErrorName(err: unknown, depth = 0): string | null {
 /** Turns wallet, RPC and contract errors into one line the user can act on. */
 export function friendlyError(err: unknown): string {
   const e = (err ?? {}) as ErrorLike;
-  if (e.code === 4001) return "Transaction rejected in your wallet.";
+  if (e.code === 4001) return "Request cancelled in wallet. Nothing was sent.";
   const name = findErrorName(err);
   if (name) return VAULT_ERRORS[name];
   const text = `${e.shortMessage ?? ""} ${e.message ?? ""}`;

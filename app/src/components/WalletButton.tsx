@@ -1,17 +1,16 @@
 import { useState } from "react";
-import { CHAIN_ID } from "../lib/chain";
+import { METAMASK_URL } from "../lib/chain";
 import { friendlyError } from "../lib/errors";
 import { shortAddress } from "../lib/format";
 import { useWallet } from "../lib/wallet";
+import { Button } from "./Button";
 
-export function WalletButton() {
+/** Wallet state for the header. tone matches the header surface behind it. */
+export function WalletButton({ tone = "light" }: { tone?: "light" | "dark" }) {
   const w = useWallet();
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-
-  if (!w.hasWallet) {
-    return <span className="muted small">No wallet found</span>;
-  }
+  const variantConnect = tone === "dark" ? "tinted-dark" : "tinted";
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -25,34 +24,52 @@ export function WalletButton() {
     }
   };
 
+  if (!w.hasWallet) {
+    return (
+      <span className="header-note">
+        No wallet found.{" "}
+        <a className="header-note-link" href={METAMASK_URL} target="_blank" rel="noreferrer">
+          Install MetaMask
+        </a>
+        <span className="sr-only"> (opens in a new tab)</span>
+      </span>
+    );
+  }
+
   if (!w.address) {
     return (
-      <div className="wallet-slot">
-        <button type="button" className="btn btn-ghost" disabled={busy || w.connecting} onClick={() => run(w.connect)}>
+      <div className="stack" style={{ gap: 4, justifyItems: "end" }}>
+        <Button variant={variantConnect} size="md" loading={busy || w.connecting} onClick={() => run(w.connect)}>
           {busy || w.connecting ? "Connecting..." : "Connect wallet"}
-        </button>
-        {message && <span className="inline-error small">{message}</span>}
+        </Button>
+        {message && <span className="small" role="alert">{message}</span>}
       </div>
     );
   }
 
   if (!w.onMonad) {
     return (
-      <div className="wallet-slot">
-        <button
-          type="button"
-          className="btn btn-danger-outline"
-          disabled={busy}
-          onClick={() => run(async () => {
-            await w.ensureReady();
-          })}
+      <div className="stack" style={{ gap: 4, justifyItems: "end" }}>
+        <Button
+          variant="danger-tinted"
+          size="md"
+          loading={busy}
+          onClick={() =>
+            run(async () => {
+              await w.ensureReady();
+            })
+          }
         >
-          {busy ? "Switching..." : `Switch to Monad (${CHAIN_ID})`}
-        </button>
-        {message && <span className="inline-error small">{message}</span>}
+          {busy ? "Switching..." : "Switch to Monad"}
+        </Button>
+        {message && <span className="small" role="alert">{message}</span>}
       </div>
     );
   }
 
-  return <span className="wallet-address mono small" title={w.address}>{shortAddress(w.address)}</span>;
+  return (
+    <span className={`address-pill mono${tone === "dark" ? " address-pill-dark" : ""}`} title={w.address}>
+      {shortAddress(w.address)}
+    </span>
+  );
 }

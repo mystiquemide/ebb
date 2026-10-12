@@ -1,0 +1,52 @@
+:root {
+  /* Primary, dark surfaces and the contrast accent. */
+  --ebb-purple: #6c3bf5;
+  --ebb-purple-deep: #1a0b3d;
+  --ebb-purple-raised: #2b1a5c;
+  --ebb-lime: #c8f54a;
+
+  /* Failure only: skips and errors. */
+  --ebb-skip: #e5484d;
+
+  /* Neutral light surfaces. */
+  --ebb-canvas: #f7f6fb;
+  --ebb-card: #ffffff;
+  --ebb-paper: #ffffff;
+
+  /* Text and lines. */
+  --ebb-ink: #1a0b3d;
+  --ebb-text-2: #4a4363;
+  --ebb-text-3: #6b6485;
+  --ebb-ash: #c9c2e0;
+  --ebb-line: #e3e0ee;
+
+  /* Translucent fills for chips, hover states and dark-surface outlines. */
+  --ebb-purple-tint: rgba(108, 59, 245, 0.08);
+  --ebb-paper-tint: rgba(255, 255, 255, 0.12);
+
+  --font-sans: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --gutter: 16px;
+  --container: 1200px;
+  --section-pad: 64px;
+
+  /* Square-cornered throughout. Pills and inset panels are not part of this system. */
+  --radius-card: 4px;
+  --radius-featured: 4px;
+  --radius-input: 4px;
+  --radius-badge: 4px;
+  --radius-btn: 4px;
+
+  --shadow-nav: 0 6px 20px rgba(26, 11, 61, 0.12);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+    --section-pad: 96px;
+  }
+}

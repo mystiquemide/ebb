@@ -1,12 +1,4 @@
 import { decodeEventLog, pad, toHex, type Address, type Hash, type Hex } from "viem";
-
-interface RawLog {
-  data: Hex;
-  topics: Hex[];
-  blockNumber: Hex;
-  logIndex: Hex;
-  transactionHash: Hash;
-}
 import { ebbVaultAbi } from "../abi/ebbVault";
 import { kuruBookAbi } from "../abi/kuru";
 import {
@@ -18,6 +10,14 @@ import {
   publicClient,
 } from "./chain";
 
+interface RawLog {
+  data: Hex;
+  topics: Hex[];
+  blockNumber: Hex;
+  logIndex: Hex;
+  transactionHash: Hash;
+}
+
 export const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 
 export interface OrderView {
@@ -25,6 +25,7 @@ export interface OrderView {
   totalSize: bigint;
   remaining: bigint;
   sliceSize: bigint;
+  /** The contract's name for the limit price (USDC per MON, 1e18). Never shown as "floor". */
   floorPrice: bigint;
   proceeds: bigint;
   sold: bigint;
@@ -34,6 +35,13 @@ export interface OrderView {
   slicesDone: number;
   slicesSkipped: number;
   active: boolean;
+}
+
+export interface CreatedEvent {
+  kind: "created";
+  blockNumber: bigint;
+  logIndex: number;
+  txHash: Hash;
 }
 
 export interface FillEvent {
@@ -64,18 +72,20 @@ export interface CancelEvent {
   usdcReturned: bigint;
 }
 
-export type OrderEvent = FillEvent | SkipEvent | CancelEvent;
+export type OrderEvent = CreatedEvent | FillEvent | SkipEvent | CancelEvent;
 
 export interface BestBidAsk {
   bid: bigint;
   ask: bigint;
 }
 
-export async function readBestBidAsk(): Promise<BestBidAsk> {
+/** Reads bestBidAsk. Pass a block number to read the book as it was at that block. */
+export async function readBestBidAsk(blockNumber?: bigint): Promise<BestBidAsk> {
   const [bid, ask] = await publicClient.readContract({
     address: KURU_BOOK,
     abi: kuruBookAbi,
     functionName: "bestBidAsk",
+    blockNumber,
   });
   return { bid, ask };
 }
@@ -133,7 +143,7 @@ const eventCache = new Map<string, EventCache>();
 const inFlight = new Map<string, Promise<OrderEvent[]>>();
 
 /**
- * Returns every fill, skip and cancel event for one order, in chain order.
+ * Returns the creation, fill, skip and cancel events for one order, in chain order.
  * The first call walks back from the head to the order's creation; later calls
  * only scan new blocks. Chunk size adapts to the RPC's range limit.
  */
@@ -208,6 +218,7 @@ function decodeInto(entry: EventCache, logs: RawLog[]): boolean {
     };
     if (decoded.eventName === "OrderCreated") {
       created = true;
+      entry.events.push({ kind: "created", ...base });
     } else if (decoded.eventName === "SliceFilled") {
       entry.events.push({
         kind: "filled",
