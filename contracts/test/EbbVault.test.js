@@ -256,6 +256,12 @@ describe("EbbVault (Monad mainnet fork)", function () {
     expect(o.remaining).to.equal(MON(1000));
   });
 
+  it("rejects MON sent directly to the vault", async () => {
+    const { vault, other } = await loadFixture(setup);
+    await expect(other.sendTransaction({ to: await vault.getAddress(), value: MON(1) }))
+      .to.be.revertedWithCustomError(vault, "UnexpectedEther");
+  });
+
   it("lets any account execute a due slice", async () => {
     const ctx = await loadFixture(setup);
     const { vault, other, seller } = ctx;

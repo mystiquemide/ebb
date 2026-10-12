@@ -2,7 +2,7 @@
 
 ## One line
 
-Sell or buy size on Monad without moving the market. Ebb splits a large order into slices and executes one slice per interval on Kuru's onchain order book, with a floor price the seller controls.
+Sell or buy size on Monad without moving the market. Ebb splits a large order into slices and executes one slice per interval on Kuru's onchain order book, with a limit price the seller controls.
 
 ## Problem
 
@@ -34,14 +34,14 @@ Order parameters:
 - Total size
 - Slice size (Kuru minimum is 200 MON per order on MON/USDC)
 - Interval between slices (in seconds)
-- Floor price: a slice that would fill below this price is skipped, not forced
+- Limit price: a slice that would fill below this price is skipped, not forced
 - Cancel at any time and withdraw what has not been sold
 
-Each slice is a Kuru market sell with a minimum-out derived from the floor price, so a slice can never fill below the floor.
+Each slice is a Kuru market sell with a minimum-out derived from the limit price, so a slice can never fill below the limit.
 
 ## User stories
 
-1. As a seller, I create an order with total, slice size, interval and floor, and fund it in one transaction.
+1. As a seller, I create an order with total, slice size, interval and limit price, and fund it in one transaction.
 2. As a seller, I watch fills land slice by slice with block numbers, prices and transaction links.
 3. As a seller, I see my average fill price next to the price at the start and an estimate of what a single market sell would have cost me.
 4. As a seller, I cancel at any time and get back unsold tokens and all proceeds.
@@ -53,7 +53,7 @@ Each slice is a Kuru market sell with a minimum-out derived from the floor price
 | # | Item | Reach | Impact | Confidence | Effort | Score | In hackathon |
 |---|---|---|---|---|---|---|---|
 | 1 | Order vault contract: create, execute slice, cancel, withdraw | 10 | 3 | 0.9 | 2 | 13.5 | Yes |
-| 2 | Floor price enforced as Kuru minAmountOut | 10 | 3 | 0.9 | 0.5 | 54 | Yes |
+| 2 | Limit price enforced as Kuru minAmountOut | 10 | 3 | 0.9 | 0.5 | 54 | Yes |
 | 3 | Permissionless slice trigger plus keeper script | 8 | 2 | 0.9 | 1 | 14.4 | Yes |
 | 4 | Live execution screen with fills and average price | 10 | 2 | 0.8 | 1.5 | 10.7 | Yes |
 | 5 | Impact-avoided estimate from the live book | 8 | 2 | 0.7 | 1 | 11.2 | Yes |
@@ -68,7 +68,7 @@ Each slice is a Kuru market sell with a minimum-out derived from the floor price
 
 Hackathon:
 - At least one complete order executed live on Monad mainnet, every slice linked to a real transaction
-- Zero slices filled below the floor
+- Zero slices filled below the limit
 - Cancel returns 100% of unsold tokens and proceeds
 
 Post-hackathon:
@@ -97,6 +97,6 @@ Post-hackathon:
 | Risk | Mitigation |
 |---|---|
 | Contract holds user funds | Minimal surface: owner-only cancel and withdraw, no admin keys, no upgradeability, Foundry tests on a mainnet fork before any live deploy |
-| Slice fails on thin book | minAmountOut from the floor price makes the slice revert or skip instead of filling badly |
+| Slice fails on thin book | minAmountOut from the limit price makes the slice revert or skip instead of filling badly |
 | Keeper goes offline | Anyone can trigger a due slice |
 | Big MON holders prefer OTC | Pitch MON as the proof case, Monad-native tokens as the market |

@@ -7,7 +7,7 @@ Order is backend first, interface last. Each task ends with a verification step.
 | 1 | Install Foundry, scaffold `contracts/` with forge-std | none | `forge build` passes |
 | 2 | Kuru interface + mainnet-fork spike: one direct market sell of 200 MON from a test contract | 1 | Fork test confirms minAmountOut units, USDC credited to caller, fill-or-kill behaviour |
 | 3 | `EbbVault`: create, executeSlice, cancel, withdrawProceeds, events | 2 | Compiles |
-| 4 | Fork tests: full order lifecycle, floor skip, cancel mid-order, remainder merge, early-call revert, non-owner cancel revert, reentrancy | 3 | All tests pass on a Monad mainnet fork |
+| 4 | Fork tests: full order lifecycle, limit-price skip, cancel mid-order, remainder merge, early-call revert, non-owner cancel revert, reentrancy | 3 | All tests pass on a Monad mainnet fork |
 | 5 | Deploy script and mainnet deploy (after wallet top-up) | 4 | Contract address recorded, source verified if an explorer verifier is available |
 | 6 | Keeper script (viem) | 5 | Executes a due slice on mainnet, tx hash logged |
 | 7 | Web app scaffold: Vite, React, TS, viem, design tokens | 5 | Builds, connects wallet, reads Kuru best bid |
@@ -20,10 +20,10 @@ Order is backend first, interface last. Each task ends with a verification step.
 ## Demo script (about 2 minutes)
 
 1. Landing: the unlock stat and the problem in one line.
-2. New order: 1,000 MON, 200 MON slices, 30-second interval, floor just under the bid. Preview shows what a single market sell would cost.
+2. New order: 1,000 MON, 200 MON slices, 30-second interval, limit just under the bid. Preview shows what a single market sell would cost.
 3. Create order, one wallet confirmation.
 4. Live screen: slices fill one by one, each with a real transaction link. Average price holds near arrival price.
-5. Show a skipped slice by raising the floor on a second small order, or explain the floor guarantee.
+5. Show a skipped slice by setting the limit above the bid on a second small order.
 6. Cancel or let it finish, withdraw USDC.
 7. Close: every Monad token with an unlock schedule needs this.
 

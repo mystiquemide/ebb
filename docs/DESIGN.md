@@ -5,7 +5,7 @@
 Calm, exact, institutional. A trading terminal, not a meme. Short labels, real numbers, no exclamation marks.
 
 - Headline: Sell size on Monad without moving the market.
-- Sub: Large orders leave the book slowly, one slice at a time, with a floor you set.
+- Sub: Large orders leave the book slowly, one slice at a time, with a limit price you set.
 
 ## Tokens
 
@@ -38,12 +38,12 @@ Lowercase "ebb" in Inter Semibold, with one thin line underneath that tapers to 
 - Screenshot of the live order screen.
 
 ### New order
-Fields: amount (MON), slice size (MON, min 200), interval (seconds), floor price (USDC).
+Fields: amount (MON), slice size (MON, min 200), interval (seconds), limit price (USDC).
 Preview panel, updated as you type:
 - Slices and total duration
 - Current best bid
 - Estimated price of selling everything at once, and the gap to the current bid
-- Warning in danger colour if the floor is above the current bid ("first slice will be skipped")
+- Warning in danger colour if the limit is above the current bid ("first slice will be skipped")
 Primary button: Create order.
 
 ### Live order
